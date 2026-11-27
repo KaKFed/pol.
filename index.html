@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>pol.</title>
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
+    <style>
+        body {
+            font-weight: 700;
+            font-family: Arial, sans-serif;
+            color: #16317a;
+            background-color: #f5e8ff;
+            padding: 16px;
+            letter-spacing: 1.5px;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        h1 {
+            padding: 4px 8px;
+        }
+
+        model-viewer {
+            width: 100%;
+            max-width: 600px;
+            height: 450px;
+            background-color: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(22, 49, 122, 0.15);
+            margin-top: 16px;
+        }
+
+        #status {
+            margin-top: 12px;
+            font-size: 14px;
+            color: #b00020;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>pol.</h1>
+
+    <model-viewer 
+        id="viewer"
+        src="model.glb" 
+        alt="Model 3D z Tinkercad" 
+        camera-controls 
+        auto-rotate 
+        shadow-intensity="1">
+    </model-viewer>
+
+    <div id="status">Ładowanie modelu...</div>
+
+    <script>
+        const viewer = document.getElementById('viewer');
+        const status = document.getElementById('status');
+
+        viewer.addEventListener('load', () => {
+            status.style.color = '#1b5e20';
+            status.textContent = 'Model załadowany poprawnie.';
+        });
+
+        viewer.addEventListener('error', (event) => {
+            status.style.color = '#b00020';
+            status.textContent = 'Błąd ładowania model.glb (sprawdź lokalny serwer, nazwę pliku lub format GLB).';
+            console.error('Błąd model-viewer:', event);
+        });
+    </script>
+
+</body>
+</html>
