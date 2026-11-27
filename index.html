@@ -23,53 +23,15 @@
             padding: 4px 8px;
         }
 
-        model-viewer {
-            width: 100%;
-            max-width: 600px;
-            height: 450px;
-            background-color: #ffffff;
-            border-radius: 12px;
-            box-shadow: 0 4px 12px rgba(209, 186, 84, 0.8);
-            margin-top: 16px;
-        }
-
-        #status {
-            margin-top: 12px;
-            font-size: 14px;
-            color: #b00020;
-        }
     </style>
 </head>
 <body>
 
-    <h1>pol.</h1>
+    <h1>Witaj na stronie 'pol.'</h1>
+<a href="./board.html">
+  <img src="mini-board.jpg" alt="mini hang.1">
+</a>
 
-    <model-viewer 
-        id="viewer"
-        src="model.glb" 
-        alt="Model 3D z Tinkercad" 
-        camera-controls 
-        auto-rotate 
-        shadow-intensity="1">
-    </model-viewer>
-
-    <div id="status">Ładowanie modelu...</div>
-
-    <script>
-        const viewer = document.getElementById('viewer');
-        const status = document.getElementById('status');
-
-        viewer.addEventListener('load', () => {
-            status.style.color = '#1b5e20';
-            status.textContent = 'Mini Hang.1';
-        });
-
-        viewer.addEventListener('error', (event) => {
-            status.style.color = '#b00020';
-            status.textContent = 'Błąd ładowania Modelu: Mini Hang.1';
-            console.error('Błąd model-viewer:', event);
-        });
-    </script>
 
 </body>
 </html>
